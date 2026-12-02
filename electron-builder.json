@@ -1,0 +1,45 @@
+{
+  "appId": "com.mg.accounting",
+  "productName": "MG Accounting",
+  "copyright": "Copyright © 2026 MG Accounting (إم جي أكاونتنج)",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*"
+  ],
+  "extraResources": [
+    {
+      "from": "data",
+      "to": "data",
+      "filter": ["**/*"]
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "MG-Accounting-Setup-${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": true,
+    "allowToChangeInstallationDirectory": true,
+    "defaultInstallDirectory": "C:\\MG-Accounting",
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "MG Accounting",
+    "deleteAppDataOnUninstall": false
+  },
+  "portable": {
+    "artifactName": "MG-Accounting-Portable-${version}.${ext}"
+  }
+}
